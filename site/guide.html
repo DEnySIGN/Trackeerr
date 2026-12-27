@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <meta name="description" content="Installer et utiliser Trackeerr : connexion Jellyfin et Seerr, TrackList, épisodes, imports, sauvegardes et mises à jour Android.">
+  <meta name="description" content="Installer et utiliser Trackeerr : suivi local de la 1.0 en test, services facultatifs, TrackList, épisodes, sauvegardes et mises à jour Android.">
   <title>Guide d’utilisation — Trackeerr</title>
   <link rel="canonical" href="https://denysign.github.io/Trackeerr/guide.html">
   <link rel="icon" type="image/svg+xml" href="./assets/brand/logo-icon.svg">
@@ -15,17 +15,26 @@
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="header container"><a class="brand" href="./" aria-label="Trackeerr, accueil"><img src="./assets/brand/logo-dark-compact.svg" alt="Trackeerr" width="774" height="200"></a><a class="button button-outline" href="./#telecharger">Télécharger</a></header>
 <main class="legal container" id="contenu">
-<p>Guide · Android 8.0 et plus · Trackeerr 0.6.54</p>
+<p>Guide · Android 8.0 et plus · 0.6.54 stable · 1.0 en test</p>
 <h1>Votre suivi,<br>pas à pas.</h1>
-<nav class="guide-contents" aria-label="Sommaire du guide"><a href="#installer">Installer</a><a href="#connecter">Se connecter</a><a href="#suivre">Suivre ses médias</a><a href="#synchroniser">Synchroniser</a><a href="#importer">Importer</a><a href="#sauvegarder">Sauvegarder</a><a href="#actualiser">Mettre à jour</a><a href="#aide">Obtenir de l’aide</a></nav>
+<p>La version stable téléchargeable est la 0.6.54. Les sections signalées <strong>1.0</strong> présentent la version de test ; son installation et son comportement sur téléphone restent à valider.</p>
+<nav class="guide-contents" aria-label="Sommaire du guide"><a href="#installer">Installer</a><a href="#local">Sans serveur en 1.0</a><a href="#connecter">Connecter des services</a><a href="#suivre">Suivre ses médias</a><a href="#synchroniser">Synchroniser</a><a href="#importer">Importer</a><a href="#sauvegarder">Sauvegarder</a><a href="#actualiser">Mettre à jour</a><a href="#aide">Obtenir de l’aide</a></nav>
 
 <section id="installer"><h2>Installer l’application</h2>
 <ol><li>Depuis <a href="./#telecharger">Télécharger</a>, récupérez l’APK de la dernière version sur la Release officielle GitHub.</li><li>Ouvrez le fichier depuis votre navigateur ou vos téléchargements. Si Android le demande, autorisez cette source à installer une application.</li><li>Confirmez l’installation, puis ouvrez Trackeerr. Vous pouvez ensuite désactiver l’autorisation d’installation de cette source.</li></ol>
 <p>Pour une mise à jour, installez toujours par-dessus l’application existante. Ne désinstallez pas : cela effacerait les données locales. Si Android refuse la signature, vérifiez que le fichier vient bien de la Release officielle et que votre installation précédente est compatible.</p>
 <p>L’empreinte SHA-256 du fichier est affichée sur le site et dans les notes de version. La signature Android identifie l’éditeur lors d’une mise à jour ; une empreinte publiée sur le même site ne constitue pas, à elle seule, une preuve indépendante de son authenticité.</p></section>
 
-<section id="connecter"><h2>Connecter Jellyfin et Seerr</h2>
-<p>Vous avez besoin d’un compte Jellyfin et d’une instance Seerr reliée au même serveur, avec la connexion Jellyfin activée. Trackeerr ne fournit aucun contenu ni serveur, et ne demande aucun compte Trackeerr.</p>
+<section id="local"><h2>1.0 : commencer sans serveur</h2>
+<p>Dans Connexion, choisissez un profil local existant ou indiquez le nom d’un nouveau profil, puis <strong>Continuer sans serveur</strong>. Aucun compte Trackeerr ni serveur n’est nécessaire pour le suivi manuel.</p>
+<ol><li>Dans <strong>TrackList → + / Ajouter un titre</strong>, saisissez un titre et choisissez Film ou Série. L’ajout crée une fiche locale, sans recherche automatique dans un catalogue distant.</li><li>Dans la fiche, enregistrez Vu, Favori et le suivi. Vous pouvez abandonner puis reprendre le suivi sans remettre l’historique à zéro.</li><li>Pour une série saisie manuellement, utilisez <strong>Ajouter une saison</strong> avec son numéro et le nombre d’épisodes. Chaque épisode possède son propre état ; Tout vu utilise les épisodes déclarés.</li></ol>
+<p>Les séries déjà identifiées conservent leurs descriptions et épisodes enregistrés. Hors ligne, une saison ou un épisode jamais enregistré ne peut pas être récupéré ; une action globale sur une série identifiée demande un catalogue complet.</p>
+<p>Dans un profil déjà connecté, <strong>Profil → Utiliser sans serveur</strong> suspend les intégrations et conserve leurs paramètres chiffrés ainsi que leurs modifications en attente. Cette commande ne révoque pas les sessions. <strong>Se déconnecter</strong> efface les identifiants locaux comme auparavant.</p>
+<p>La mise à jour depuis la 0.6.54 conserve profils, historique, suivis et modifications en attente dans les tests de données. Installez par-dessus : aucune réimportation ni remise à zéro n’est demandée. Ces tests ne remplacent pas l’essai sur téléphone.</p></section>
+
+<section id="connecter"><h2>Connecter les services de votre choix</h2>
+<p><strong>En 1.0</strong>, ouvrez <strong>Profil → Configurer les services</strong>. Jellyfin seul donne accès à la bibliothèque et aux échanges Vu/Favori ; Seerr seul au catalogue, aux recherches, aux demandes et au partage TrackList. Vous pouvez aussi configurer les deux. Seerr utilise le compte Jellyfin configuré sur son propre serveur ; son usage n’impose pas de renseigner une adresse Jellyfin dans Trackeerr.</p>
+<p><strong>En 0.6.54 stable</strong>, vous avez besoin des deux services : un compte Jellyfin et une instance Seerr reliée au même serveur, avec la connexion Jellyfin activée. Trackeerr ne fournit aucun contenu ni serveur, et ne demande aucun compte Trackeerr.</p>
 <ol><li>Renseignez les adresses finales des deux services, y compris leur sous-chemin éventuel.</li><li>Utilisez votre compte Jellyfin. Les autorisations de votre serveur restent appliquées.</li><li>Choisissez ou créez votre profil local. Lancez ensuite <strong>Synchro → Vérifier et synchroniser</strong> pour établir la comparaison.</li></ol>
 <p>Privilégiez HTTPS et un certificat valide. HTTP reste possible pour un réseau local de confiance, après confirmation explicite ; il ne chiffre pas les identifiants transmis. Un accès distant peut nécessiter le VPN ou la configuration fournis par votre administrateur.</p></section>
 
@@ -37,8 +46,9 @@
 <p>Le libellé Jellyfin cyan indique une disponibilité confirmée ; Jellyfin barré indique une absence confirmée ; À vérifier correspond à une disponibilité encore inconnue. Le lien Jellyfin d’un média disponible et le logo TMDB ouvrent leur fiche respective.</p></section>
 
 <section id="synchroniser"><h2>Comprendre la synchronisation et le cache</h2>
+<p><strong>En 1.0 sans serveur</strong>, le suivi manuel fonctionne localement. Un service absent n’est pas signalé comme une panne et aucun envoi ne lui est confirmé. Les anciennes modifications restent associées à leur connexion et redeviennent disponibles lorsque cette même connexion est rétablie. La configuration des services et l’authentification seules n’envoient pas ces changements.</p>
 <p>Les choix sont d’abord conservés sur le téléphone. <strong>Synchro → Vérifier et synchroniser</strong> compare les services, traite les envois et conflits, met à jour les disponibilités et complète les descriptions des médias suivis. La dernière étape ne précharge pas les images.</p>
-<p>Vu et Favori échangent avec Jellyfin lorsqu’une correspondance est confirmée. Le partage de WatchList avec Seerr est réglable dans Profil. L’abandon du suivi reste local au profil. Les épisodes importés sans identité sûre restent locaux jusqu’à leur rapprochement.</p>
+<p>Avec les services correspondants configurés, Vu et Favori échangent avec Jellyfin lorsqu’une correspondance est confirmée. Le partage de WatchList avec Seerr est réglable dans Profil. L’abandon du suivi reste local au profil. Les épisodes importés sans identité sûre restent locaux jusqu’à leur rapprochement.</p>
 <p>Les confirmations et modifications non envoyées sont conservées en cas de coupure. Consultez <strong>Suivi des envois</strong> pour reprendre ; ne réimportez pas tout votre historique à chaque interruption. Les réponses en cache s’affichent en priorité, puis se réactualisent selon les réglages. Une donnée encore inconnue n’est pas assimilée à une absence.</p>
 <p>Dans une fiche, <strong>Tout</strong> actualise l’ensemble, <strong>Statuts</strong> cible les états et <strong>Fiche</strong> les descriptions et images. Les demandes Seerr tiennent compte de Jellyfin : un film déjà présent n’est pas proposé, et seules les saisons encore manquantes restent éligibles.</p></section>
 
@@ -48,7 +58,7 @@
 <p>Un export d’historique contient des données personnelles : ne le publiez pas dans un ticket GitHub. Si vous le confiez à une IA, choisissez ce service et ses conditions de confidentialité en connaissance de cause.</p></section>
 
 <section id="sauvegarder"><h2>Profils, sauvegardes et apparence</h2>
-<p><strong>Profil → Sauvegarder mon profil</strong> produit un JSON sans mot de passe, jeton ni cookie. Il contient votre historique : conservez-le dans un emplacement de confiance. Le JSON n’est pas chiffré. Importer une sauvegarde crée un nouveau profil et ne remplace pas les profils existants.</p>
+<p><strong>Profil → Sauvegarder mon profil</strong> produit un JSON sans mot de passe, jeton ni cookie. Il contient votre historique et, en 1.0, les fiches et saisons saisies manuellement : conservez-le dans un emplacement de confiance. Le JSON n’est pas chiffré. Importer une sauvegarde crée un nouveau profil et ne remplace pas les profils existants.</p>
 <p>Les réglages d’apparence permettent notamment d’ajuster les textes, la taille et la transparence des icônes, les affiches, les espacements et les animations. Les saisons entièrement vues sont cyan ; le soulignement indique toujours la saison sélectionnée. L’onglet des épisodes spéciaux peut être masqué.</p></section>
 
 <section id="actualiser"><h2>Recevoir les mises à jour sans Play Store</h2>

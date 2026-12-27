@@ -2,12 +2,15 @@
 
 **Vos films. Vos séries. À votre rythme.**
 
-Trackeerr est une application Android gratuite qui réunit votre suivi de films, séries et épisodes avec vos propres serveurs **Jellyfin et Seerr**. Aucun compte Trackeerr, aucun contenu ni serveur de streaming fourni.
+Trackeerr est une application Android gratuite pour suivre vos films, séries et épisodes. La **1.0, actuellement en test**, permet le suivi manuel sans serveur ; **Jellyfin et Seerr deviennent facultatifs**, séparément ou ensemble. Aucun compte Trackeerr, aucun contenu ni serveur de streaming fourni.
+
+Le téléchargement stable reste la **0.6.54**, qui nécessite les deux services. La 1.0 attend les essais sur téléphone avant sa publication ; le site distingue ces deux versions.
 
 **[Découvrir et télécharger](https://denysign.github.io/Trackeerr/)** · **[Guide d’utilisation](https://denysign.github.io/Trackeerr/guide.html)** · **[Versions](https://github.com/DEnySIGN/Trackeerr/releases)**
 
 ## Votre suivi
 
+- En 1.0 : ouvrez un profil sans serveur, ajoutez un film ou une série, déclarez les saisons et suivez chaque épisode localement.
 - Reprenez vos films et séries commencés, même absents de Jellyfin, avec les positions et l’ordre de dernier visionnage conservés.
 - Organisez À venir, À voir, Vu, Favoris et Abandon sans perdre votre historique.
 - Modifiez les états depuis les affiches ; suivez les épisodes et les saisons vues, sans inclure les spéciaux dans la complétion globale.
@@ -18,7 +21,7 @@ Trackeerr est une application Android gratuite qui réunit votre suivi de films,
 
 ## Installer
 
-Android **8.0 et plus**, compte Jellyfin et instance Seerr reliée au même serveur, avec authentification Jellyfin activée. Téléchargez l’unique APK de la dernière Release officielle et confirmez son installation dans Android. Pour une mise à jour, installez **par-dessus sans désinstaller**. Voir le [guide](https://denysign.github.io/Trackeerr/guide.html#installer).
+Android **8.0 et plus**. Pour la 0.6.54 stable, prévoyez un compte Jellyfin et une instance Seerr reliée au même serveur, avec authentification Jellyfin activée. En 1.0, le suivi manuel fonctionne sans ces services. Téléchargez l’unique APK de la dernière Release officielle et confirmez son installation dans Android. Pour une mise à jour, installez **par-dessus sans désinstaller ni effacer les données**. Voir le [guide](https://denysign.github.io/Trackeerr/guide.html#installer).
 
 Ce dépôt contient uniquement le site, sa documentation publique, les éléments de marque et des captures natives avec données fictives. **Le code Android reste privé** ; les archives de sources proposées par GitHub ici concernent le site. Les APK sont joints aux Releases, jamais à l’historique Git.
 
